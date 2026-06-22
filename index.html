@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>あきよし学院 | 公式ホームページ</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #0B0F19;
+            color: #F3F4F6;
+            overflow-x: hidden;
+        }
+        
+        /* グラスモルフィズム効果 */
+        .glass-effect {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .glass-nav {
+            background: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        /* シャンパンゴールドのグラデーションテキスト */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #F3C623 0%, #D4AF37 50%, #F3C623 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ゴールドボタン（光るアニメーション） */
+        .btn-gold-glow {
+            position: relative;
+            border: 1px solid #D4AF37;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        .btn-gold-glow::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 30%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.25);
+            transform: rotate(25deg);
+            transition: none;
+        }
+        .btn-gold-glow:hover::after {
+            left: 140%;
+            transition: all 0.6s ease;
+        }
+        .btn-gold-glow:hover {
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* スムーススクロール */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* フェードイン表示用（JS連携） */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* カスタムスクロールバー */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F3C623;
+        }
+    </style>
+</head>
+<body class="relative minimal-scrollbar">
+
+    <div class="absolute top-0 left-1/4 w-96 h-96 bg-blue-900/20 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="absolute top-1/3 right-1/4 w-[500px] h-[500px] bg-amber-900/10 rounded-full blur-[150px] pointer-events-none"></div>
+    <div class="absolute bottom-1/4 left-1/3 w-96 h-96 bg-blue-900/15 rounded-full blur-[120px] pointer-events-none"></div>
+
+    <nav class="glass-nav fixed top-0 left-0 w-full z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-3 group">
+                <span class="text-2xl font-black tracking-wider text-white group-hover:text-amber-400 transition-colors">
+                    あきよし学院
+                </span>
+                <span class="text-xs bg-amber-400/10 border border-amber-400/30 text-[#D4AF37] px-2 py-0.5 rounded font-mono tracking-widest hidden sm:inline-block">OFFICIAL</span>
+            </a>
+
+            <div class="hidden md:flex items-center space-x-8 font-medium">
+                <a href="#philosophy" class="text-gray-300 hover:text-[#D4AF37] transition-colors duration-300">指導方針</a>
+                <a href="#services" class="text-gray-300 hover:text-[#D4AF37] transition-colors duration-300">事業内容</a>
+                <a href="#company" class="text-gray-300 hover:text-[#D4AF37] transition-colors duration-300">会社概要</a>
+                <a href="#contact" class="btn-gold-glow bg-transparent text-[#D4AF37] px-5 py-2 rounded-full text-sm font-semibold tracking-wide">
+                    お問い合わせ
+                </a>
+            </div>
+
+            <button id="menu-btn" class="md:hidden text-gray-300 hover:text-white focus:outline-none" aria-label="メニューを開閉">
+                <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden glass-effect border-t border-amber-400/10 w-full absolute top-20 left-0 py-6 px-6 space-y-4 shadow-2xl transition-all duration-300">
+            <a href="#philosophy" class="mobile-link block text-gray-300 hover:text-[#D4AF37] text-lg font-medium py-2">指導方針</a>
+            <a href="#services" class="mobile-link block text-gray-300 hover:text-[#D4AF37] text-lg font-medium py-2">事業内容</a>
+            <a href="#company" class="mobile-link block text-gray-300 hover:text-[#D4AF37] text-lg font-medium py-2">会社概要</a>
+            <a href="#contact" class="mobile-link block bg-gradient-to-r from-[#D4AF37] to-[#F3C623] text-gray-900 text-center font-bold py-3 rounded-xl mt-4 shadow-lg shadow-amber-500/20">
+                お問い合わせ
+            </a>
+        </div>
+    </nav>
+
+    <section class="relative min-h-screen flex items-center justify-center pt-24 px-6 overflow-hidden">
+        <div class="max-w-5xl mx-auto text-center relative z-10 flex flex-col items-center">
+            <div class="inline-flex items-center space-x-2 bg-slate-900/80 border border-slate-700/60 px-4 py-1.5 rounded-full mb-8 shadow-inner animate-pulse">
+                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                <span class="text-xs sm:text-sm text-gray-300 tracking-wide font-medium">教育×テクノロジーの次世代モデル</span>
+            </div>
+            
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-white mb-8 leading-tight sm:leading-none">
+                知財と教育の未来を、<br class="sm:hidden">
+                <span class="text-gold-gradient">独自のテクノロジー</span>で切り拓く。
+            </h1>
+
+            <p class="text-base sm:text-lg md:text-xl text-gray-400 max-w-3xl leading-relaxed mb-12 font-light">
+                学習塾の「自立学習」を中心に、デジタル教材の活用、独自の「スパイラル学習システム」まで。私たちはテクノロジーと確かな指導法で、子どもたちの真の学力を引き出します。
+            </p>
+
+            <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6 w-full sm:w-auto">
+                <a href="#philosophy" class="btn-gold-glow text-[#D4AF37] font-semibold tracking-wide text-base px-8 py-4 rounded-xl text-center shadow-lg">
+                    指導方針を見る
+                </a>
+                <a href="#contact" class="bg-gradient-to-r from-[#D4AF37] to-[#F3C623] hover:from-[#F3C623] hover:to-[#D4AF37] text-gray-900 font-bold tracking-wide text-base px-8 py-4 rounded-xl text-center transition-all duration-300 transform hover:-translate-y-0.5 shadow-lg shadow-amber-500/10 hover:shadow-amber-500/20">
+                    お問い合わせ
+                </a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center space-y-2 opacity-60">
+            <span class="text-xs uppercase tracking-widest text-gray-400">Scroll</span>
+            <div class="w-5 h-8 border-2 border-gray-400 rounded-full flex justify-center p-1">
+                <div class="w-1 h-2 bg-gray-400 rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="philosophy" class="fade-in-section py-24 px-6 lg:px-12 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <span class="text-sm font-bold uppercase tracking-widest text-[#D4AF37]">Our Philosophy</span>
+            <h2 class="text-3xl sm:text-4xl font-bold mt-2 text-white">私たちの哲学</h2>
+            <div class="w-12 h-1 bg-[#D4AF37] mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="glass-effect rounded-2xl p-8 md:p-12 lg:p-16 relative overflow-hidden shadow-2xl">
+            <div class="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-[#D4AF37] to-blue-900"></div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-white leading-snug">
+                        「わかるまで先に進まない」<br>徹底した自立学習へのこだわり
+                    </h3>
+                    <p class="text-gray-300 leading-relaxed font-light text-base sm:text-lg">
+                        教育とは一方通行の講義ではなく、自立を支援するシステムである。この思想をすべての事業の根幹に据えています。わかったつもりで終わらせず、自分の力で解けるまで徹底的に寄り添います。
+                    </p>
+                    <p class="text-gray-400 leading-relaxed font-light text-sm sm:text-md">
+                        従来型の詰め込み教育を脱却し、生徒自らが課題を発見し、解決するプロセスを設計。あきよし学院が長年培ったノウハウと、時代に最適化したデジタルテクノロジーを融合させ、未来を生き抜く強固な知性を育てます。
+                    </p>
+                </div>
+                <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+                    <div class="bg-slate-900/50 border border-slate-800 p-6 rounded-xl text-center">
+                        <div class="text-[#D4AF37] text-3xl font-black mb-2">01</div>
+                        <h4 class="text-white font-bold mb-1">スパイラル学習</h4>
+                        <p class="text-xs text-gray-400">何度も形を変えて反復し、記憶と理解を定着させます。</p>
+                    </div>
+                    <div class="bg-slate-900/50 border border-slate-800 p-6 rounded-xl text-center">
+                        <div class="text-[#D4AF37] text-3xl font-black mb-2">02</div>
+                        <h4 class="text-white font-bold mb-1">完全自立支援</h4>
+                        <p class="text-xs text-gray-400">講義への依存を無くし、自力で解く推進力を養います。</p>
+                    </div>
+                    <div class="bg-slate-900/50 border border-slate-800 p-6 rounded-xl text-center">
+                        <div class="text-[#D4AF37] text-3xl font-black mb-2">03</div>
+                        <h4 class="text-white font-bold mb-1">デジタル融合</h4>
+                        <p class="text-xs text-gray-400">無駄を徹底的に排除した効率的な学習環境を提供。</p>
+                    </div>
+                    <div class="bg-slate-900/50 border border-slate-800 p-6 rounded-xl text-center">
+                        <div class="text-[#D4AF37] text-3xl font-black mb-2">04</div>
+                        <h4 class="text-white font-bold mb-1">徹底伴走</h4>
+                        <p class="text-xs text-gray-400">曖昧さを残さず、本当にできるまで見届けます。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="fade-in-section py-24 px-6 lg:px-12 bg-slate-950/40 border-y border-slate-900">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-sm font-bold uppercase tracking-widest text-[#D4AF37]">Core Businesses</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-2 text-white">主要事業のご案内</h2>
+                <div class="w-12 h-1 bg-[#D4AF37] mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass-effect rounded-2xl p-8 hover:-translate-y-2 transition-all duration-300 group hover:shadow-xl hover:shadow-amber-500/5 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 bg-gradient-to-br from-blue-900/50 to-amber-500/20 border border-amber-400/30 rounded-xl flex items-center justify-center mb-6 text-[#D4AF37] text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-4 group-hover:text-[#D4AF37] transition-colors">
+                            個別指導塾「あきよし学院」運営
+                        </h3>
+                        <p class="text-gray-400 leading-relaxed text-sm font-light">
+                            無駄な講義は一切なし。一人ひとりの理解度に合わせて進める完全個別指導。わからないところは何度でも繰り返す『スパイラル学習』で、本物の学力と自立心を育てます。
+                        </p>
+                    </div>
+                    <div class="mt-8 border-t border-slate-800 pt-4 flex items-center text-xs text-[#D4AF37] font-semibold tracking-wider">
+                        詳細を読む <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+                    </div>
+                </div>
+
+                <div class="glass-effect rounded-2xl p-8 hover:-translate-y-2 transition-all duration-300 group hover:shadow-xl hover:shadow-amber-500/5 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 bg-gradient-to-br from-blue-900/50 to-amber-500/20 border border-amber-400/30 rounded-xl flex items-center justify-center mb-6 text-[#D4AF37] text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-4 group-hover:text-[#D4AF37] transition-colors">
+                            デジタル教育コンテンツ開発事業
+                        </h3>
+                        <p class="text-gray-400 leading-relaxed text-sm font-light">
+                            本物の理解を促すデジタルプリント・教材の開発。無駄な紙をなくし、生徒が能動的に学習を進められるWeb教材をライセンス販売。
+                        </p>
+                    </div>
+                    <div class="mt-8 border-t border-slate-800 pt-4 flex items-center text-xs text-[#D4AF37] font-semibold tracking-wider">
+                        詳細を読む <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+                    </div>
+                </div>
+
+                <div class="glass-effect rounded-2xl p-8 hover:-translate-y-2 transition-all duration-300 group hover:shadow-xl hover:shadow-amber-500/5 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 bg-gradient-to-br from-blue-900/50 to-amber-500/20 border border-amber-400/30 rounded-xl flex items-center justify-center mb-6 text-[#D4AF37] text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-network-wired"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-4 group-hover:text-[#D4AF37] transition-colors">
+                            自立学習システム導入・支援事業
+                        </h3>
+                        <p class="text-gray-400 leading-relaxed text-sm font-light">
+                            自律的な学習習慣を定着させるための教室運営ノウハウや、デジタル教材をフルに駆使した最先端の自立型学習システムの導入・運営サポートを提供。
+                        </p>
+                    </div>
+                    <div class="mt-8 border-t border-slate-800 pt-4 flex items-center text-xs text-[#D4AF37] font-semibold tracking-wider">
+                        詳細を読む <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="company" class="fade-in-section py-24 px-6 lg:px-12 max-w-4xl mx-auto">
+        <div class="text-center mb-16">
+            <span class="text-sm font-bold uppercase tracking-widest text-[#D4AF37]">Company Profile</span>
+            <h2 class="text-3xl sm:text-4xl font-bold mt-2 text-white">会社概要</h2>
+            <div class="w-12 h-1 bg-[#D4AF37] mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="glass-effect rounded-2xl overflow-hidden shadow-2xl border border-slate-800">
+            <div class="divide-y divide-slate-800/80">
+                <div class="grid grid-cols-1 sm:grid-cols-4 p-6 sm:p-8 hover:bg-slate-900/30 transition-colors">
+                    <div class="text-[#D4AF37] font-bold text-base mb-2 sm:mb-0">社名</div>
+                    <div class="sm:col-span-3 text-gray-200 font-light text-base">あきよし学院</div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-4 p-6 sm:p-8 hover:bg-slate-900/30 transition-colors">
+                    <div class="text-[#D4AF37] font-bold text-base mb-2 sm:mb-0">代表者</div>
+                    <div class="sm:col-span-3 text-gray-200 font-light text-base">秋吉 拓也</div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-4 p-6 sm:p-8 hover:bg-slate-900/30 transition-colors">
+                    <div class="text-[#D4AF37] font-bold text-base mb-2 sm:mb-0">所在地</div>
+                    <div class="sm:col-span-3 text-gray-200 font-light text-base leading-relaxed">
+                        〒553-0004 大阪市福島区鷺洲2丁目10-6 クレール福島 1F
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-4 p-6 sm:p-8 hover:bg-slate-900/30 transition-colors">
+                    <div class="text-[#D4AF37] font-bold text-base mb-2 sm:mb-0">設立・創業</div>
+                    <div class="sm:col-span-3 text-gray-200 font-light text-base">
+                        2022年7月（4年間の確かな指導実績と最新のテクノロジーの融合）
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-4 p-6 sm:p-8 hover:bg-slate-900/30 transition-colors">
+                    <div class="text-[#D4AF37] font-bold text-base mb-2 sm:mb-0">事業内容</div>
+                    <div class="sm:col-span-3 text-gray-200 font-light text-base space-y-1">
+                        <p>・学習塾「あきよし学院」の運営</p>
+                        <p>・デジタル学習教材、教育アプリケーションの開発および販売</p>
+                        <p>・教育機関向け自立学習システム導入コンサルティング</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="fade-in-section py-24 px-6 lg:px-12 max-w-3xl mx-auto mb-20">
+        <div class="text-center mb-16">
+            <span class="text-sm font-bold uppercase tracking-widest text-[#D4AF37]">Contact Form</span>
+            <h2 class="text-3xl sm:text-4xl font-bold mt-2 text-white">お問い合わせ</h2>
+            <div class="w-12 h-1 bg-[#D4AF37] mx-auto mt-4 rounded-full"></div>
+            <p class="text-gray-400 text-sm font-light mt-4">各種サービスのご相談、資料請求などお気軽にお問い合わせください。</p>
+        </div>
+
+        <div class="glass-effect rounded-2xl p-8 sm:p-12 shadow-2xl border border-slate-800">
+            <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                <div>
+                    <label for="name" class="block text-sm font-medium text-gray-300 mb-2">お名前 <span class="text-red-500 text-xs">必須</span></label>
+                    <input type="text" id="name" required class="w-full bg-slate-950/60 border border-slate-800 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-[#D4AF37] transition-colors font-light placeholder-gray-600" placeholder="山田 太郎">
+                </div>
+
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-300 mb-2">メールアドレス <span class="text-red-500 text-xs">必須</span></label>
+                    <input type="email" id="email" required class="w-full bg-slate-950/60 border border-slate-800 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-[#D4AF37] transition-colors font-light placeholder-gray-600" placeholder="example@akiyoshi-gakuin.com">
+                </div>
+
+                <div>
+                    <label for="subject" class="block text-sm font-medium text-gray-300 mb-2">お問い合わせ項目 <span class="text-red-500 text-xs">必須</span></label>
+                    <div class="relative">
+                        <select id="subject" required class="w-full bg-slate-950/60 border border-slate-800 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-[#D4AF37] transition-colors font-light appearance-none">
+                            <option value="" disabled selected class="bg-slate-900">選択してください</option>
+                            <option value="個別指導について" class="bg-slate-900">個別指導について</option>
+                            <option value="デジタル教材について" class="bg-slate-900">デジタル教材について</option>
+                            <option value="システム導入について" class="bg-slate-900">システム導入について</option>
+                            <option value="その他" class="bg-slate-900">その他</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-400">
+                            <i class="fa-solid fa-chevron-down text-sm"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="message" class="block text-sm font-medium text-gray-300 mb-2">メッセージ内容 <span class="text-red-500 text-xs">必須</span></label>
+                    <textarea id="message" rows="5" required class="w-full bg-slate-950/60 border border-slate-800 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-[#D4AF37] transition-colors font-light placeholder-gray-600 resize-none" placeholder="ご質問や面談のご希望などをご記入ください。"></textarea>
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit" id="submit-btn" class="w-full bg-gradient-to-r from-[#D4AF37] to-[#F3C623] text-gray-900 font-bold tracking-wider text-base py-4 rounded-xl shadow-lg shadow-amber-500/10 hover:shadow-amber-500/20 hover:brightness-110 transition-all duration-300 flex items-center justify-center space-x-2">
+                        <span id="btn-text">送信する</span>
+                        <i class="fa-solid fa-paper-plane text-sm" id="btn-icon"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <footer class="border-t border-slate-900/80 bg-slate-950/60 py-8 px-6 text-center text-sm text-gray-500 font-light relative z-10">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between space-y-4 sm:space-y-0">
+            <div class="flex items-center space-x-2">
+                <span class="text-white font-bold tracking-wide">あきよし学院</span>
+                <span class="text-xs text-gray-600">© 2026 Akiyoshi Gakuin. All rights reserved.</span>
+            </div>
+            <div class="flex space-x-6 text-xs">
+                <a href="#" class="hover:text-gray-300 transition-colors">プライバシーポリシー</a>
+                <a href="#" class="hover:text-gray-300 transition-colors">利用規約</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ハンバーガーメニュー制御
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                menuIcon.className = "fa-solid fa-bars text-2xl";
+            } else {
+                menuIcon.className = "fa-solid fa-xmark text-2xl";
+            }
+        });
+
+        // リンククリック時にモバイルメニューを閉じる
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.className = "fa-solid fa-bars text-2xl";
+            });
+        });
+
+        // スクロールフェードインアニメーション (Intersection Observer)
+        const sections = document.querySelectorAll('.fade-in-section');
+        const observerOptions = {
+            root: null,
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target); // 一度表示されたら監視解除
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+        // お問い合わせフォーム送信時のインタラクティブ演出
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const submitBtn = document.getElementById('submit-btn');
+            const btnText = document.getElementById('btn-text');
+            const btnIcon = document.getElementById('btn-icon');
+            
+            // ローディング状態の演出
+            submitBtn.disabled = true;
+            submitBtn.style.opacity = '0.8';
+            btnText.textContent = '送信中...';
+            btnIcon.className = 'fa-solid fa-circle-notch animate-spin text-sm';
+
+            // モック送信シミュレーション (1.5秒後完了)
+            setTimeout(() => {
+                btnIcon.className = 'fa-solid fa-check text-sm';
+                btnText.textContent = '送信が完了しました';
+                submitBtn.style.background = 'linear-gradient(135deg, #10B981 0%, #059669 100%)'; // 成功グリーン
+                submitBtn.style.color = '#ffffff';
+
+                // 3秒後に初期状態に戻す
+                setTimeout(() => {
+                    document.getElementById('contact-form').reset();
+                    submitBtn.disabled = false;
+                    submitBtn.style.opacity = '1';
+                    submitBtn.style.background = '';
+                    submitBtn.style.color = '';
+                    btnText.textContent = '送信する';
+                    btnIcon.className = 'fa-solid fa-paper-plane text-sm';
+                }, 3000);
+
+            }, 1500);
+        }
+
+        // ナビゲーションバーのスクロールに応じた透過度変化
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.paddingTop = '0.5rem';
+                nav.style.paddingBottom = '0.5rem';
+                nav.style.background = 'rgba(7, 10, 19, 0.95)';
+            } else {
+                nav.style.paddingTop = '0rem';
+                nav.style.paddingBottom = '0rem';
+                nav.style.background = 'rgba(11, 15, 25, 0.85)';
+            }
+        });
+    </script>
+</body>
+</html>
