@@ -1,0 +1,1 @@
+# akiyoshi-gakuin.github.io
